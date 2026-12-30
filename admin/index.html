@@ -1,0 +1,200 @@
+
+    <script src="/admin/admin.js" defer></script>
+</head>
+<body>
+    <main class="login-shell" id="loginView" hidden>
+        <form class="login-card" id="loginForm">
+            <a class="brand" href="/" aria-label="Gaber home">
+                <img src="/logo.jpg" alt="">
+                <span>Gaber<small>Administration</small></span>
+            </a>
+            <h1>Administrator sign in</h1>
+            <p>Sign in with an authorized administrator account.</p>
+            <label>Email address<input name="email" type="email" autocomplete="username" required maxlength="254"></label>
+            <label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="200"></label>
+            <button class="button primary" type="submit">Sign in</button>
+            <p class="feedback" id="loginFeedback" role="status" aria-live="polite"></p>
+            <a class="back-link" href="/">← Back to the public website</a>
+        </form>
+    </main>
+
+    <div class="app-shell" id="dashboardView" hidden>
+        <aside class="sidebar">
+            <a class="brand" href="/" aria-label="Gaber public website">
+                <img src="/logo.jpg" alt="">
+                <span>Gaber<small>Administration</small></span>
+            </a>
+            <nav class="side-nav" aria-label="Administration">
+                <button type="button" class="active" data-page="overview">Overview</button>
+                <button type="button" data-page="challenges">Challenges</button>
+                <button type="button" data-page="participants">Participants</button>
+                <button type="button" data-page="content">Content &amp; announcements</button>
+                <button type="button" data-page="languages">Languages</button>
+                <button type="button" data-page="media">Images &amp; banners</button>
+                <button type="button" data-page="services">Services</button>
+                <button type="button" data-page="contact">Contact information</button>
+                <button type="button" data-page="account">Account security</button>
+            </nav>
+            <a class="back-link" href="/">← Public website</a>
+        </aside>
+
+        <main class="dashboard-main">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">GABER ADMINISTRATION</p>
+                    <h1 id="pageTitle">Overview</h1>
+                </div>
+                <div class="account">
+                    <span id="adminEmail"></span>
+                    <button class="button secondary" id="logoutButton" type="button">Sign out</button>
+                </div>
+            </header>
+            <p class="feedback app-feedback" id="appFeedback" role="status" aria-live="polite"></p>
+
+            <section class="page-panel" id="page-overview">
+                <div class="metric-grid">
+                    <article class="metric-card"><span>Challenges</span><strong id="metricChallenges">—</strong></article>
+                    <article class="metric-card"><span>Participants</span><strong id="metricParticipants">—</strong></article>
+                    <article class="metric-card"><span>New registrations</span><strong id="metricNewParticipants">—</strong></article>
+                    <article class="metric-card"><span>Published announcements</span><strong id="metricAnnouncements">—</strong></article>
+                </div>
+                <article class="panel-card">
+                    <h2>Manage the public website</h2>
+                    <p>Use the menu to publish challenges and announcements, review participant registrations, update translations and maintain the public contact information.</p>
+                    <p class="muted">Changes are saved to the server database. Do not share administrator credentials.</p>
+                </article>
+            </section>
+
+            <section class="page-panel" id="page-challenges" hidden>
+                <div class="panel-heading">
+                    <div><h2>Challenge management</h2><p>Create a campaign when you are ready; publishing requires a start and end time.</p></div>
+                    <button class="button primary" id="newChallengeButton" type="button">New challenge</button>
+                </div>
+                <form class="panel-card editor-form" id="challengeForm" hidden>
+                    <input type="hidden" name="id">
+                    <h3 id="challengeFormTitle">New challenge</h3>
+                    <div class="form-grid">
+                        <label>English title<input name="titleEn" required maxlength="180"></label>
+                        <label>Amharic title<input name="titleAm" maxlength="180"></label>
+                        <label>English description<textarea name="descriptionEn" rows="3" maxlength="5000"></textarea></label>
+                        <label>Amharic description<textarea name="descriptionAm" rows="3" maxlength="5000"></textarea></label>
+                        <label>English objectives<textarea name="objectivesEn" rows="3" maxlength="5000"></textarea></label>
+                        <label>Amharic objectives<textarea name="objectivesAm" rows="3" maxlength="5000"></textarea></label>
+                        <label>English participation instructions<textarea name="instructionsEn" rows="3" maxlength="5000"></textarea></label>
+                        <label>Amharic participation instructions<textarea name="instructionsAm" rows="3" maxlength="5000"></textarea></label>
+                        <label class="full-width">Other language translations (JSON)<textarea name="translationsOther" rows="5" spellcheck="false" placeholder='{"fr":{"title":"…","description":"…","objectives":"…","participationInstructions":"…"}}'></textarea></label>
+                        <label>Starts at<input name="startsAt" type="datetime-local"></label>
+                        <label>Ends at<input name="endsAt" type="datetime-local"></label>
+                        <label>Featured image URL<input name="imageUrl" type="url" placeholder="/uploads/image.jpg or https://…"></label>
+                        <label>Status<select name="status"><option value="draft">Draft</option><option value="published">Published</option><option value="closed">Closed</option></select></label>
+                    </div>
+                    <div class="button-row"><button class="button primary" type="submit">Save challenge</button><button class="button secondary" id="cancelChallengeButton" type="button">Cancel</button></div>
+                </form>
+                <div class="record-list" id="challengeList"></div>
+            </section>
+
+            <section class="page-panel" id="page-participants" hidden>
+                <div class="panel-heading"><div><h2>Registered participants</h2><p>Registration details are private and visible to authorized administrators only.</p></div></div>
+                <div class="table-wrap"><table><thead><tr><th>Participant</th><th>Challenge</th><th>Contact</th><th>Address</th><th>Registered</th><th>Status</th><th>Action</th></tr></thead><tbody id="participantRows"></tbody></table></div>
+            </section>
+
+            <section class="page-panel" id="page-content" hidden>
+                <div class="panel-card">
+                    <h2>Website translations</h2>
+                    <p>Override text used by the public site. Use website <code>data-i18n</code> keys for interface text; dynamic service keys use <code>service.&lt;id&gt;.title</code> and <code>service.&lt;id&gt;.description</code>, and announcements use <code>announcement.&lt;id&gt;.title</code> and <code>announcement.&lt;id&gt;.body</code>. Unset keys keep their built-in fallback.</p>
+                    <form id="translationForm">
+                        <label>Language<select id="translationLanguage" name="language"></select></label>
+                        <label>Translations as JSON<textarea id="translationJson" rows="12" spellcheck="false" aria-label="Translation JSON"></textarea></label>
+                        <button class="button primary" type="submit">Save translations</button>
+                    </form>
+                </div>
+                <div class="panel-card">
+                    <div class="panel-heading"><div><h2>Announcements</h2><p>Published announcements appear on the public homepage during their schedule.</p></div><button class="button primary" id="newAnnouncementButton" type="button">New announcement</button></div>
+                    <form class="editor-form" id="announcementForm" hidden>
+                        <input type="hidden" name="id">
+                        <div class="form-grid">
+                            <label>English title<input name="titleEn" required maxlength="180"></label>
+                            <label>Amharic title<input name="titleAm" maxlength="180"></label>
+                            <label>English announcement<textarea name="bodyEn" required rows="3" maxlength="5000"></textarea></label>
+                            <label>Amharic announcement<textarea name="bodyAm" rows="3" maxlength="5000"></textarea></label>
+                            <label>Starts at (optional)<input name="startsAt" type="datetime-local"></label>
+                            <label>Ends at (optional)<input name="endsAt" type="datetime-local"></label>
+                            <label>Status<select name="status"><option value="draft">Draft</option><option value="published">Published</option></select></label>
+                        </div>
+                        <div class="button-row"><button class="button primary" type="submit">Save announcement</button><button class="button secondary" id="cancelAnnouncementButton" type="button">Cancel</button></div>
+                    </form>
+                    <div class="record-list" id="announcementList"></div>
+                </div>
+            </section>
+
+            <section class="page-panel" id="page-languages" hidden>
+                <div class="panel-card">
+                    <h2>Add a language</h2>
+                    <form class="inline-form" id="languageForm">
+                        <label>Language code<input name="code" placeholder="fr or sw-KE" pattern="[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})?" required maxlength="12"></label>
+                        <label>Display name<input name="name" required maxlength="80"></label>
+                        <button class="button primary" type="submit">Add language</button>
+                    </form>
+                </div>
+                <div class="panel-card"><h2>Available languages</h2><div class="record-list" id="languageList"></div></div>
+            </section>
+
+            <section class="page-panel" id="page-media" hidden>
+                <div class="panel-card">
+                    <h2>Upload an image</h2>
+                    <p>JPEG, PNG, or WebP images up to 5 MB. Uploaded images are stored outside the public source directory.</p>
+                    <form class="inline-form" id="mediaForm"><label>Image file<input name="image" type="file" accept="image/jpeg,image/png,image/webp" required></label><button class="button primary" type="submit">Upload image</button></form>
+                </div>
+                <div class="panel-card">
+                    <div class="panel-heading"><div><h2>Hero banner images</h2><p>Use uploaded image URLs, one per line (up to five).</p></div></div>
+                    <form id="bannersForm"><label>Banner image URLs<textarea id="bannersInput" rows="4" placeholder="/uploads/…"></textarea></label><button class="button primary" type="submit">Save banners</button></form>
+                </div>
+                <div class="panel-card"><h2>Uploaded images</h2><div class="media-grid" id="mediaGrid"></div></div>
+            </section>
+
+            <section class="page-panel" id="page-services" hidden>
+                <div class="panel-card">
+                    <h2 id="serviceFormTitle">Add a service or development sector</h2>
+                    <form class="editor-form" id="serviceForm">
+                        <input type="hidden" name="id">
+                        <div class="form-grid">
+                            <label>English title<input name="titleEn" required maxlength="180"></label>
+                            <label>Amharic title<input name="titleAm" maxlength="180"></label>
+                            <label>English description<textarea name="descriptionEn" rows="3" maxlength="2000"></textarea></label>
+                            <label>Amharic description<textarea name="descriptionAm" rows="3" maxlength="2000"></textarea></label>
+                            <label>Icon (optional)<input name="icon" maxlength="12" value="✦"></label>
+                            <label>Display order<input name="sortOrder" type="number" value="0"></label>
+                            <label class="checkbox-label"><input name="enabled" type="checkbox" checked> Visible on the public website</label>
+                        </div>
+                        <div class="button-row"><button class="button primary" type="submit">Save service</button><button class="button secondary" id="cancelServiceButton" type="button">Clear</button></div>
+                    </form>
+                </div>
+                <div class="record-list" id="serviceList"></div>
+            </section>
+
+            <section class="page-panel" id="page-contact" hidden>
+                <form class="panel-card editor-form" id="contactForm">
+                    <h2>Public contact information</h2>
+                    <p>This information appears on the public contact section.</p>
+                    <label>Official email<input name="email" type="email" maxlength="254"></label>
+                    <label>Phone numbers (one per line)<textarea name="phones" rows="4"></textarea></label>
+                    <label>Office address<textarea name="address" rows="3" maxlength="500"></textarea></label>
+                    <label>Social links (one per line: label | https://…)<textarea name="socialLinks" rows="5"></textarea></label>
+                    <button class="button primary" type="submit">Save contact information</button>
+                </form>
+            </section>
+
+            <section class="page-panel" id="page-account" hidden>
+                <form class="panel-card editor-form" id="passwordForm">
+                    <h2>Change administrator password</h2>
+                    <p>Use a unique password with at least 12 characters. Other active sessions will be signed out.</p>
+                    <label>Current password<input name="currentPassword" type="password" autocomplete="current-password" required maxlength="200"></label>
+                    <label>New password<input name="newPassword" type="password" autocomplete="new-password" required minlength="12" maxlength="200"></label>
+                    <label>Confirm new password<input name="confirmPassword" type="password" autocomplete="new-password" required minlength="12" maxlength="200"></label>
+                    <button class="button primary" type="submit">Update password</button>
+                </form>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
