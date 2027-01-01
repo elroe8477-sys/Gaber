@@ -1,0 +1,451 @@
+GABER (ጋበር) CHARITY ORGANIZATION WEBSITE
+COMPLETE WEBSITE DEVELOPMENT PROMPT
+
+PROJECT OVERVIEW
+Build a complete, modern, professional, responsive website for “Gaber Charity Organization” (ጋበር የበጎ አድራጎት ድርጅት).
+
+IMPORTANT: This is an NGO/charity organization website. Do not confuse it with a personal portfolio or personal feedback website.
+
+The website should introduce Gaber, explain its mission and activities, display current and previous challenges/projects, allow visitors to register interest in a challenge, and provide a secure private admin dashboard where authorized administrators can manage the website.
+
+Before coding:
+1. Inspect the existing project files and understand the current structure.
+2. Preserve useful existing work where possible.
+3. Organize the project cleanly.
+4. If the project is empty, create the required files and folders.
+5. Do not build only a visual mockup. Implement working pages, forms, navigation, database operations, and admin functions.
+
+==================================================
+1. ORGANIZATION AND MISSION
+==================================================
+
+Use the organization name:
+- English: Gaber Charity Organization
+- Amharic: ጋበር የበጎ አድራጎት ድርጅት
+
+Present Gaber as an organization that supports people and communities in different sectors. Do NOT describe it as an organization that only helps girls.
+
+The organization's broader areas of work may include:
+- Education and educational support
+- Girls' and women's empowerment
+- Health and wellbeing
+- Youth development
+- Community development
+- Humanitarian and social support
+- Skills development and employment support
+- Environmental protection and awareness
+
+A particular challenge or campaign may focus on one group, such as girls in rural areas, but the overall organization website must communicate the broader mission.
+
+Use respectful, clear, welcoming, and professional language. Do not invent facts such as the founding date, founder names, exact impact numbers, addresses, phone numbers, or achievements. Use editable placeholders when verified information has not been provided.
+
+==================================================
+2. WEBSITE LANGUAGE AND TRANSLATIONS
+==================================================
+
+- The default website language must be English.
+- Provide an Amharic language option.
+- Provide a Guragegna language option if the organization supplies the translations.
+- Allow administrators to add more languages in the future.
+- All public website content should support translation: navigation, headings, paragraphs, buttons, forms, validation messages, challenge information, service descriptions, contact details, and footer text.
+- Do NOT use automatic machine translation.
+- Administrators must be able to enter and edit translations themselves.
+- If a translation is missing, display the English version as the fallback.
+- Make the language selector easy to find and use.
+- Remember the visitor's selected language where appropriate.
+
+==================================================
+3. PUBLIC WEBSITE PAGES AND NAVIGATION
+==================================================
+
+Create a clear, responsive navigation bar with links to:
+- Home
+- About
+- Services / What We Do
+- Challenges
+- Blog / News
+- Testimonials
+- Contact
+
+Include a visible language selector.
+
+The admin dashboard must NOT appear in the public navigation or be promoted on the public homepage. It must be available through a separate private route such as /admin.
+
+A. HOME PAGE
+- Create an attractive hero section with the organization name and a clear welcome message.
+- Include a prominent Challenge section showing the current challenge or campaign.
+- The Challenge section's image and content must be managed by the admin.
+- Include a short introduction to Gaber's mission.
+- Show key service areas or sectors.
+- Include a section such as “Our Activities So Far” to display completed activities, projects, or campaigns.
+- The activities section may use a slideshow or carousel that can move automatically and can also be controlled by visitors.
+- Include clear calls to action that lead to the relevant pages.
+- Do not invent statistics or claims. Only display figures entered and approved by an administrator.
+
+B. ABOUT PAGE
+Explain:
+- Who Gaber is
+- Why the organization was established
+- When and where it was established
+- Who founded it
+- Its mission, vision, and values
+
+The founding date, location, and founder information must be editable in the admin dashboard. If the organization has not supplied those facts, use editable placeholders rather than making them up.
+
+C. SERVICES / WHAT WE DO PAGE
+- Use the heading “What Gaber Charity Organization Does” or an appropriate translated version.
+- Present the organization's different service sectors.
+- Each service should have an image or visual, title, and short description.
+- Allow administrators to add, edit, reorder, publish, and remove services.
+- Include an engaging image/story presentation. If a flip-card or hover effect is used, ensure that the information is also accessible on touchscreens and mobile devices.
+- Do not imply that Gaber works only in one sector.
+
+D. CHALLENGES PAGE / CHALLENGE SECTION
+This is an important part of the website.
+
+- Display the current challenge when one is active.
+- The challenge image, title, description, details, dates, and registration settings must be supplied and managed by the admin.
+- I will provide a photo specifically for the Challenge section. Use that photo in the Challenge section, NOT as the organization's logo.
+- Keep the supplied image's original quality and proportions. Do not stretch, crop important content, or reduce quality unnecessarily.
+- Allow the admin to replace the challenge image for each new challenge.
+- Show the challenge status clearly, for example: Upcoming, Active, or Completed.
+- Do not assume challenges happen every three months or on a fixed schedule.
+- The administrator decides when a challenge is published and when it ends.
+- When a challenge is active, show a countdown based on the exact end date and time entered by the administrator.
+- The countdown must update correctly and show days, hours, minutes, and seconds.
+- When the end time is reached, stop the countdown and update the challenge status appropriately.
+- If no challenge is active, show a suitable message or an upcoming challenge if one has been published.
+- Keep previous challenges available in an archive or past-challenges section if the admin chooses to publish them.
+
+CHALLENGE REGISTRATION FORM
+Allow visitors to register their interest in a specific challenge.
+
+Fields:
+- Full name
+- Email address
+- Phone number
+- Address (optional)
+- Any other information specifically needed for that challenge, if enabled by the admin
+- Consent/confirmation checkbox where appropriate
+
+Requirements:
+- Validate required fields.
+- Validate email format and reasonable phone input.
+- Show clear success and error messages.
+- Save each registration securely in the database.
+- Link every registration to the correct challenge.
+- Store the submission date and time.
+- Prevent accidental duplicate submissions where practical.
+- Do not expose participant information publicly.
+- Do not send visitors' private information to the browser in public page data.
+- Administrators must be able to view and manage registrations in the private dashboard.
+
+E. BLOG / NEWS PAGE
+- Display blog posts, news, announcements, and activity stories.
+- Each post should support an image, title, publication date, short summary, and full story.
+- Clicking a post or image should open the complete story in a clear detail view or page.
+- Hover effects may be used on desktop, but all content must remain usable on mobile and touch devices.
+- Administrators must be able to create, edit, publish, unpublish, and delete posts.
+- Do not create fake news or invented stories. Use sample content only if clearly marked as demonstration content.
+
+F. TESTIMONIALS PAGE / SECTION
+- Display testimonials and feedback that the organization has permission to publish.
+- Each testimonial may include a person's name or approved display name, role/relationship if provided, text, and optional image.
+- Do not publish private participant information without permission.
+- Administrators must be able to add, edit, approve, hide, and delete testimonials.
+- Do not create fake testimonials presented as real.
+
+G. CONTACT PAGE
+- Create a public Contact page with a contact form and the organization's available contact information.
+- Contact information may include email, phone number, physical address, and social media links.
+- These details must be managed dynamically through the admin dashboard. Do not hardcode real contact details into the page.
+- If details have not been provided, show editable placeholders or hide the unavailable fields.
+- Contact form submissions must be validated and saved securely or delivered through a properly configured backend.
+- Show a clear confirmation after successful submission.
+
+==================================================
+4. PRIVATE ADMIN DASHBOARD
+==================================================
+
+Create a separate private admin dashboard at a route such as /admin.
+
+IMPORTANT:
+- Do not show an Admin link in the public navigation.
+- Do not rely on hiding a link as the security method.
+- Protect all admin pages and backend operations with authentication and authorization.
+- Only authorized administrators may access admin functions.
+- Do not use a hardcoded public password or expose passwords, API keys, database credentials, or secret tokens in frontend JavaScript.
+- Use secure password handling and sessions or an appropriate authentication system.
+- Include logout.
+- Protect against unauthorized access to admin routes and API endpoints.
+- Use environment variables for secrets and provide an example environment file without real secrets.
+
+ADMIN DASHBOARD FEATURES
+
+A. Dashboard overview
+Show useful summary cards such as:
+- Total challenges
+- Active challenge
+- Total registrations
+- New registrations
+- Published blog posts
+- Published testimonials
+
+Only show real figures calculated from stored data.
+
+B. Challenge management
+Allow admins to:
+- Create a challenge
+- Edit challenge title and description
+- Upload or replace the challenge image
+- Set publication date and time
+- Set start and end date/time
+- Set challenge status
+- Publish, unpublish, archive, or delete a challenge
+- Enable or disable registration
+- Configure registration form fields where practical
+- View registrations connected to each challenge
+
+C. Registration management
+Allow admins to:
+- View registrations
+- Search and filter by challenge
+- Filter by date or status
+- Open a registration's details
+- Update registration status, for example New, Reviewed, or Contacted
+- Export selected or filtered registrations to CSV
+- Delete records when appropriate
+
+Participant information must remain private and must only be accessible to authorized administrators.
+
+D. Language management
+Allow admins to:
+- Add a language
+- Set its display name
+- Enter translations for website content
+- Edit existing translations
+- Choose the default language
+- Publish or disable a language
+- Use English as fallback for missing translations
+
+Do not use automatic translation.
+
+E. Services / sectors management
+Allow admins to:
+- Add a service or sector
+- Edit title and description
+- Upload or replace its image
+- Reorder services
+- Publish, unpublish, or delete services
+
+F. Blog / news management
+Allow admins to:
+- Create and edit posts
+- Upload images
+- Set publication dates
+- Save drafts
+- Publish or unpublish posts
+- Delete posts
+
+G. Testimonials management
+Allow admins to:
+- Add and edit testimonials
+- Review submissions if a testimonial submission feature is enabled
+- Approve, publish, hide, or delete testimonials
+- Manage any displayed name and image with permission
+
+H. About and organization information
+Allow admins to update:
+- Organization introduction
+- Mission
+- Vision
+- Values
+- Founding information
+- Other approved organization details
+
+I. Contact and social media settings
+Allow admins to update:
+- Email address
+- Phone number
+- Physical address
+- Social media links
+- Contact page text
+
+J. Image and media management
+- Allow admins to upload, replace, and remove website images.
+- Keep the Challenge image separate from the organization logo.
+- Preserve image quality and aspect ratio.
+- Validate file types and file sizes.
+- Store uploads safely and use appropriate image handling.
+- Avoid broken image paths.
+
+==================================================
+5. DESIGN AND USER EXPERIENCE
+==================================================
+
+Create a modern, trustworthy, welcoming, and professional charity-organization design.
+
+Design requirements:
+- Clean layout and clear visual hierarchy.
+- Consistent colors, typography, spacing, and buttons.
+- Attractive but not overcrowded sections.
+- Use high-quality images supplied by the organization or properly licensed images.
+- Use accessible contrast and readable font sizes.
+- Add subtle transitions and hover effects where useful.
+- Avoid excessive animations.
+- Keep forms simple and easy to understand.
+- Provide clear loading, empty, success, and error states.
+- Make the design consistent across all pages.
+- The website should look professional on both large and small screens.
+
+LOGO
+- Use the official Gaber logo only when it is supplied.
+- Do not use the Challenge photo as the logo.
+- If a logo has not yet been supplied, use a temporary text-based organization name or a clearly replaceable placeholder.
+- The logo placement should be consistent, including the footer if appropriate.
+
+==================================================
+6. RESPONSIVE DESIGN AND BROWSER SUPPORT
+==================================================
+
+The website must work well on:
+- Desktop computers
+- Laptops
+- Tablets
+- Android phones
+- iPhones
+
+Support modern versions of:
+- Google Chrome
+- Mozilla Firefox
+- Microsoft Edge
+- Safari
+
+Requirements:
+- Responsive navigation menu on small screens.
+- No horizontal overflow.
+- Images should resize without distortion.
+- Forms and buttons must be easy to use on touchscreens.
+- Cards and columns should rearrange for smaller screens.
+- Countdown must remain readable on mobile.
+- Admin dashboard tables should be usable on small screens, using responsive layouts or horizontal scrolling where appropriate.
+
+==================================================
+7. TECHNICAL REQUIREMENTS
+==================================================
+
+Use a clean, maintainable project structure.
+
+Frontend:
+- HTML
+- CSS
+- JavaScript
+- Bootstrap may be used if it improves responsive layout, but do not add unnecessary libraries.
+
+Backend and database:
+- Implement a real backend and database for a live multi-user website.
+- Do NOT use browser localStorage as the main database for registrations, contact messages, challenges, admin accounts, or other shared website data.
+- Choose a suitable backend/database based on the existing project and explain the choice.
+- If no backend exists, recommend and implement a practical option suitable for deployment.
+- Use server-side validation as well as frontend validation.
+- Use secure database queries and parameterized statements or a safe ORM.
+- Protect admin routes and API endpoints.
+- Use safe file upload handling.
+- Add reasonable rate limiting and spam protection to public forms.
+- Handle errors without exposing sensitive server details.
+- Do not put database passwords or private API keys in frontend code.
+- Include database schema or migrations and clear setup instructions.
+
+Suggested project organization (adapt to the chosen stack):
+- public/ or client/ for public frontend assets
+- server/ for backend code
+- uploads/ or configured media storage for uploaded images
+- database/ for schema or migrations
+- .env.example for required environment variables
+- README.md for installation and deployment instructions
+
+Do not force this exact structure if the existing project uses a different sensible structure.
+
+==================================================
+8. SECURITY, PRIVACY, AND ACCESSIBILITY
+==================================================
+
+Security:
+- Hash passwords securely.
+- Use secure authentication and authorization.
+- Validate and sanitize all user input on the server.
+- Use protection appropriate to the chosen framework against common web attacks.
+- Use HTTPS in production.
+- Protect private participant and contact information.
+- Do not expose admin-only data through public API responses.
+- Restrict upload types and sizes.
+- Keep secrets in environment variables.
+- Provide safe error messages.
+
+Privacy:
+- Collect only information needed for the stated purpose.
+- Explain why registration information is collected.
+- Do not publish participant details without permission.
+- Provide an appropriate privacy notice.
+
+Accessibility:
+- Use semantic HTML.
+- Add labels to form fields.
+- Support keyboard navigation.
+- Provide visible focus states.
+- Add meaningful alternative text to images.
+- Maintain readable contrast.
+- Do not rely on color alone to communicate status.
+
+==================================================
+9. FUNCTIONAL TESTING
+==================================================
+
+Test the complete website, not only its appearance.
+
+Check that:
+- Every navigation link works.
+- The language selector changes the displayed language.
+- Missing translations fall back to English.
+- Admin can add and edit translations.
+- The Challenge section displays the correct admin-provided content and image.
+- Admin can set challenge publication and end times.
+- Countdown uses the admin-defined end date and time.
+- Countdown stops when the challenge ends.
+- Challenge registration is saved in the database.
+- Each registration is linked to the correct challenge.
+- Public visitors cannot view private registrations.
+- Admin can search and manage registrations.
+- CSV export works.
+- Admin can manage services, blog posts, testimonials, contact details, and images.
+- Contact form submissions are handled correctly.
+- Admin pages and backend endpoints reject unauthorized users.
+- Logout works.
+- Forms show useful validation and error messages.
+- The website works on mobile, tablet, and desktop.
+- There are no broken images, dead buttons, or nonfunctional controls.
+- No fake success messages are shown when an operation fails.
+
+==================================================
+10. FINAL DELIVERY
+==================================================
+
+When development is complete:
+
+1. Provide the full working source code in the project.
+2. Explain the project folder structure.
+3. Explain how to install dependencies.
+4. Explain how to configure the database.
+5. Explain how to create the first administrator securely.
+6. Explain how to run the website locally in VS Code.
+7. Explain how to access the private admin dashboard, for example through /admin.
+8. Explain how to add a challenge, upload its image, set its schedule, and manage registrations.
+9. Explain how to add Amharic, Guragegna, and additional translations manually.
+10. Explain how to configure contact details and social media links.
+11. Explain how to deploy the website securely.
+12. List any information or assets still needed from the organization.
+
+Do not claim that the website is fully functional if any feature is only a frontend mockup. Clearly identify anything that still requires configuration, credentials, hosting, or organization-provided content.
+
+FINAL GOAL
+Deliver a complete, secure, responsive, multilingual website for Gaber Charity Organization that presents its broad community mission, highlights admin-managed challenges, allows visitors to register for specific challenges, shares activities and stories, and gives authorized administrators a private dashboard to manage the entire website.
